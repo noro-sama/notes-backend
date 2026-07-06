@@ -2,6 +2,7 @@ const express = require("express");
 const helmet = require("helmet");
 const app = express();
 const cors = require("cors");
+app.use(express.static("dist"));
 
 let notes = [
   {
@@ -91,10 +92,31 @@ app.delete("/api/notes/:id", (request, response) => {
   response.status(204).end();
 });
 
+app.put("/api/notes/:id", (request, response) => {
+  const body = request.body;
+
+  if (!body.content) {
+    return response.status(400).json({
+      error: "content missing",
+    });
+  }
+  const id = request.params.id;
+
+  const index = notes.findIndex((note) => note.id === id);
+  notes[index] = {
+    ...notes[index],
+    content: body.content,
+    important: body.important || false,
+    id: notes[index].id,
+  };
+
+  response.status(200).json(notes[index]);
+});
+
 app.get("/api/notes", (request, response) => {
   response.json(notes);
 });
 
-const PORT = 3001;
+const PORT = process.env.PORT || 3001;
 app.listen(PORT);
 console.log(`Server running on port ${PORT}`);
