@@ -23,8 +23,8 @@ const noteSchema = new mongoose.Schema({
 const Note = mongoose.model('Note', noteSchema)
 
 const note = new Note({
-  content: 'GET and POST are the most important methods of HTTP protocol',
-  important: true,
+  content: 'A peck of pickelled peppers',
+  important: false,
 })
 
 note.save().then((result) => {
